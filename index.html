@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>kaLunch — Your Mama. Your Zone. Your Lunch.</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#D4230F;--red-d:#A01A09;--red-l:#FDECEA;
+  --yel:#F7C01A;--yel-d:#C49008;--yel-l:#FEFAE8;
+  --drk:#110E0A;--drk-m:#3A3028;--drk-s:#6B5E52;
+  --crm:#FAF4E8;--crm-d:#EDE4D0;--crm-dd:#D9CEBC;
+  --grn:#22C55E;--grn-d:#15803D;--grn-l:#F0FDF4;
+  --wht:#FFFFFF;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--crm);color:var(--drk);overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(17,14,10,0.96);backdrop-filter:blur(12px);border-bottom:0.5px solid rgba(255,255,255,0.07);padding:0 5%;height:60px;display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:#fff;letter-spacing:-0.5px;text-decoration:none}
+.nav-logo span{color:var(--yel)}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{font-size:12px;font-weight:500;color:rgba(255,255,255,0.45);text-decoration:none;transition:color 0.15s}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:var(--red);color:#fff;padding:8px 18px;border-radius:7px;font-family:'Syne',sans-serif;font-weight:700;font-size:12px;text-decoration:none}
+.wl-band{background:var(--crm-d);padding:12px 5%;margin-top:60px;border-bottom:0.5px solid var(--crm-dd)}
+.wl-inner{max-width:1060px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.wl-text{font-size:12px;color:var(--drk-m);flex:1}
+.wl-text strong{color:var(--drk)}
+.wl-form{display:flex;gap:7px}
+.wl-input{background:var(--wht);border:0.5px solid var(--crm-dd);border-radius:6px;padding:7px 12px;font-size:11px;color:var(--drk);font-family:'Plus Jakarta Sans',sans-serif;width:200px}
+.wl-input::placeholder{color:var(--crm-dd)}
+.wl-btn{background:var(--red);color:#fff;border:none;border-radius:6px;padding:7px 14px;font-family:'Syne',sans-serif;font-weight:700;font-size:11px;cursor:pointer;white-space:nowrap}
+.hero{min-height:92vh;background:var(--drk);display:flex;flex-direction:column;justify-content:center;padding:80px 5%;position:relative;overflow:hidden}
+.hero-pattern{position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(212,35,15,0.04) 40px,rgba(212,35,15,0.04) 41px);pointer-events:none}
+.hero-glow{position:absolute;top:-200px;right:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(212,35,15,0.1) 0%,transparent 70%);pointer-events:none}
+.hero-inner{max-width:1060px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;position:relative;z-index:1}
+.hero-eyebrow{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--yel);letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:7px}
+.hero-eyebrow::before{content:'';width:20px;height:1.5px;background:var(--yel)}
+h1{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(38px,4.5vw,62px);color:#fff;line-height:1.0;letter-spacing:-2px;margin-bottom:18px}
+h1 span{color:var(--yel)}
+h1 em{color:var(--red);font-style:normal}
+.hero-sub{font-size:15px;color:rgba(255,255,255,0.45);line-height:1.7;margin-bottom:28px;max-width:420px}
+.hero-sub strong{color:rgba(255,255,255,0.75)}
+.hero-actions{display:flex;gap:10px;align-items:center;margin-bottom:32px;flex-wrap:wrap}
+.btn-p{background:var(--red);color:#fff;padding:13px 24px;border-radius:9px;font-family:'Syne',sans-serif;font-weight:700;font-size:13px;text-decoration:none;transition:background 0.15s}
+.btn-p:hover{background:var(--red-d)}
+.btn-s{background:rgba(255,255,255,0.06);color:#fff;padding:13px 24px;border-radius:9px;font-size:13px;text-decoration:none;border:0.5px solid rgba(255,255,255,0.1);font-weight:500}
+.hero-proof{display:flex;align-items:center;gap:12px}
+.pr-avs{display:flex}
+.pr-av{width:28px;height:28px;border-radius:50%;border:2px solid var(--drk);margin-left:-7px;font-size:13px;display:flex;align-items:center;justify-content:center;background:var(--drk-m)}
+.pr-av:first-child{margin-left:0}
+.pr-text{font-size:11px;color:rgba(255,255,255,0.35)}
+.pr-text strong{color:rgba(255,255,255,0.6)}
+.hero-right{display:flex;justify-content:center;position:relative}
+.phone{width:240px;background:var(--crm);border-radius:32px;overflow:hidden;box-shadow:0 0 0 7px rgba(255,255,255,0.06),0 32px 64px rgba(0,0,0,0.6);animation:float 4s ease-in-out infinite;position:relative;z-index:2}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.ph-status{background:var(--drk);height:26px;display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.ph-time{font-family:'JetBrains Mono',monospace;font-size:9px;color:#fff}
+.ph-dots{display:flex;gap:3px}
+.ph-dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,0.35)}
+.ph-hero{height:148px;background:linear-gradient(160deg,#1A0804 0%,#5C2210 45%,#D4230F 100%);display:flex;align-items:center;justify-content:center;font-size:58px;position:relative}
+.ph-grad{position:absolute;bottom:0;left:0;right:0;height:70px;background:linear-gradient(to top,rgba(17,14,10,0.95),transparent)}
+.ph-name{position:absolute;bottom:9px;left:12px;font-family:'Syne',sans-serif;font-weight:800;font-size:18px;color:#fff;letter-spacing:-0.5px;z-index:2}
+.ph-badges{position:absolute;top:8px;right:8px;display:flex;gap:4px}
+.ph-sig{background:var(--yel);color:var(--drk);font-family:'Syne',sans-serif;font-weight:700;font-size:7px;padding:2px 6px;border-radius:20px}
+.ph-ver{background:rgba(17,14,10,0.6);border:0.5px solid rgba(255,255,255,0.2);color:#fff;font-size:7px;padding:2px 6px;border-radius:20px;display:flex;align-items:center;gap:3px}
+.ph-vdot{width:4px;height:4px;border-radius:50%;background:var(--grn)}
+.ph-body{padding:10px 12px}
+.ph-follow{width:100%;background:var(--red);color:#fff;border:none;border-radius:6px;padding:8px;font-family:'Syne',sans-serif;font-weight:700;font-size:11px;cursor:pointer;margin-bottom:9px}
+.ph-story{font-size:9px;color:var(--drk-m);line-height:1.6;border-left:2px solid var(--yel);padding-left:7px;margin-bottom:9px}
+.ph-dish{background:var(--wht);border:0.5px solid var(--crm-dd);border-radius:6px;padding:6px 8px;display:flex;justify-content:space-between;margin-bottom:5px}
+.phd-name{font-family:'Syne',sans-serif;font-weight:700;font-size:9px;color:var(--drk)}
+.phd-slots{font-size:7px;color:var(--red);font-family:'JetBrains Mono',monospace}
+.phd-price{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--drk)}
+.float-card{position:absolute;background:rgba(17,14,10,0.9);border:0.5px solid rgba(255,255,255,0.1);border-radius:9px;padding:9px 12px;backdrop-filter:blur(8px)}
+.fc-l{left:-52px;top:28%;animation:float2 5s ease-in-out infinite}
+.fc-r{right:-44px;bottom:22%;animation:float3 4.5s ease-in-out infinite}
+@keyframes float2{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+@keyframes float3{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+.fc-lbl{font-size:7px;color:rgba(255,255,255,0.3);font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px}
+.fc-val{font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:#fff;line-height:1}
+.fc-val span{color:var(--yel)}
+.fc-sub{font-size:7px;color:rgba(255,255,255,0.3);margin-top:2px}
+.sec{padding:80px 5%}
+.sec-inner{max-width:1060px;margin:0 auto}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--red);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.eyebrow::before{content:'';width:16px;height:1.5px;background:var(--red)}
+.eyebrow.y{color:var(--yel)}
+.eyebrow.y::before{background:var(--yel)}
+h2{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(28px,3.5vw,44px);color:var(--drk);line-height:1.05;letter-spacing:-1.5px;margin-bottom:12px}
+h2 span{color:var(--red)}
+h2.w{color:#fff}
+h2.w span{color:var(--yel)}
+.sec-sub{font-size:14px;color:var(--drk-s);line-height:1.7;max-width:480px;margin-bottom:40px}
+.sec-sub.w{color:rgba(255,255,255,0.4)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.step-num{font-family:'Syne',sans-serif;font-weight:800;font-size:42px;color:var(--crm-d);line-height:1;margin-bottom:10px;letter-spacing:-2px}
+.step-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+.si-r{background:var(--red-l)}
+.si-y{background:var(--yel-l)}
+.si-d{background:var(--drk)}
+.si-g{background:var(--grn-l)}
+.step-title{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:var(--drk);margin-bottom:7px}
+.step-text{font-size:12px;color:var(--drk-s);line-height:1.65}
+.dark-sec{background:var(--drk);padding:80px 5%;position:relative;overflow:hidden}
+.dark-sec::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(212,35,15,0.03) 40px,rgba(212,35,15,0.03) 41px);pointer-events:none}
+.dark-sec .sec-inner{position:relative;z-index:1}
+.mamas-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mama-card{background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.07);border-radius:12px;overflow:hidden;cursor:pointer;transition:border-color 0.2s,transform 0.2s}
+.mama-card:hover{border-color:rgba(247,192,26,0.3);transform:translateY(-3px)}
+.mc-hero{height:120px;display:flex;align-items:center;justify-content:center;font-size:48px}
+.mc-hero.r{background:linear-gradient(160deg,#5C2210,#D4230F)}
+.mc-hero.b{background:linear-gradient(160deg,#1A2A3A,#2A6A9A)}
+.mc-hero.e{background:linear-gradient(160deg,#2A3A1A,#5A8A2A)}
+.mc-body{padding:14px}
+.mc-name{font-family:'Syne',sans-serif;font-weight:800;font-size:16px;color:#fff;margin-bottom:2px;letter-spacing:-0.3px}
+.mc-zone{font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,0.25);margin-bottom:8px}
+.mc-story{font-size:11px;color:rgba(255,255,255,0.45);line-height:1.6;margin-bottom:10px}
+.mc-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.mc-dish{background:rgba(247,192,26,0.1);border:0.5px solid rgba(247,192,26,0.2);color:var(--yel);font-family:'JetBrains Mono',monospace;font-size:8px;padding:2px 7px;border-radius:20px}
+.mc-rating{font-size:10px;color:rgba(255,255,255,0.35);margin-left:auto;display:flex;align-items:center;gap:3px}
+.mc-star{color:var(--yel-d);font-size:10px}
+.trust-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.trust-cards{display:flex;flex-direction:column;gap:10px}
+.trust-card{background:var(--wht);border:0.5px solid var(--crm-dd);border-radius:10px;padding:14px 16px;display:flex;align-items:flex-start;gap:12px}
+.ti{width:36px;height:36px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.ti-r{background:var(--red-l)}
+.ti-y{background:var(--yel-l)}
+.ti-g{background:var(--grn-l)}
+.ti-d{background:var(--drk)}
+.trust-title{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--drk);margin-bottom:3px}
+.trust-text{font-size:11px;color:var(--drk-s);line-height:1.6}
+.hyg-mock{background:var(--wht);border:0.5px solid var(--crm-dd);border-radius:12px;overflow:hidden;box-shadow:0 16px 48px rgba(17,14,10,0.08)}
+.hm-head{background:var(--drk);padding:12px 16px;display:flex;align-items:center;gap:8px}
+.hm-chk{width:20px;height:20px;border-radius:4px;background:var(--red);display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;flex-shrink:0}
+.hm-ttl{font-family:'Syne',sans-serif;font-weight:700;font-size:12px;color:#fff;flex:1}
+.hm-dt{font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,0.35)}
+.hm-grid{padding:14px 16px;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.hm-item{font-size:11px;color:var(--drk-m);display:flex;align-items:center;gap:5px}
+.hm-item::before{content:'✓';color:var(--grn);font-weight:700}
+.hm-foot{padding:9px 16px;border-top:0.5px solid var(--crm-d);display:flex;gap:5px;flex-wrap:wrap}
+.hm-pill{background:var(--crm);border:0.5px solid var(--crm-dd);border-radius:20px;padding:2px 8px;font-size:9px;font-family:'JetBrains Mono',monospace;color:var(--drk-s)}
+.alg-row{padding:12px 16px;background:var(--crm);display:flex;gap:5px;flex-wrap:wrap}
+.alg{border-radius:4px;padding:2px 7px;font-size:9px;font-family:'JetBrains Mono',monospace}
+.alg-n{background:var(--wht);border:0.5px solid var(--crm-d);color:var(--drk-s)}
+.alg-ok{background:var(--grn-l);border:0.5px solid var(--grn);color:var(--grn-d)}
+.stats-band{background:var(--red);padding:40px 5%}
+.stats-inner{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.stat-item{text-align:center;padding:0 20px;border-right:0.5px solid rgba(255,255,255,0.15)}
+.stat-item:last-child{border-right:none}
+.stat-val{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(24px,2.8vw,36px);color:#fff;line-height:1;letter-spacing:-1px;margin-bottom:5px}
+.stat-val span{color:var(--yel)}
+.stat-lbl{font-size:10px;color:rgba(255,255,255,0.55);font-family:'JetBrains Mono',monospace}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:820px;margin:0 auto}
+.price-card{background:rgba(255,255,255,0.04);border:0.5px solid rgba(255,255,255,0.07);border-radius:12px;padding:24px 20px}
+.price-card.feat{background:var(--red);border-color:var(--red)}
+.pc-lbl{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;color:rgba(255,255,255,0.3)}
+.price-card.feat .pc-lbl{color:rgba(255,255,255,0.6)}
+.pc-title{font-family:'Syne',sans-serif;font-weight:800;font-size:17px;color:#fff;margin-bottom:7px}
+.pc-amount{font-family:'Syne',sans-serif;font-weight:800;font-size:32px;color:var(--yel);line-height:1;margin-bottom:4px;letter-spacing:-1px}
+.price-card.feat .pc-amount{color:#fff}
+.pc-sub{font-size:10px;color:rgba(255,255,255,0.3);margin-bottom:18px}
+.price-card.feat .pc-sub{color:rgba(255,255,255,0.55)}
+.pc-features{display:flex;flex-direction:column;gap:7px;margin-bottom:20px}
+.pc-f{font-size:11px;color:rgba(255,255,255,0.45);display:flex;align-items:flex-start;gap:6px;line-height:1.4}
+.price-card.feat .pc-f{color:rgba(255,255,255,0.8)}
+.pc-f::before{content:'→';color:rgba(255,255,255,0.2);flex-shrink:0;margin-top:1px}
+.pc-btn{width:100%;border:none;border-radius:7px;padding:10px;font-family:'Syne',sans-serif;font-weight:700;font-size:12px;cursor:pointer}
+.price-card:not(.feat) .pc-btn{background:rgba(255,255,255,0.06);color:#fff;border:0.5px solid rgba(255,255,255,0.1)}
+.price-card.feat .pc-btn{background:#fff;color:var(--red)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.rev-card{background:var(--wht);border:0.5px solid var(--crm-dd);border-radius:10px;padding:18px}
+.rv-stars{color:var(--yel-d);font-size:12px;letter-spacing:2px;margin-bottom:10px}
+.rv-text{font-size:12px;color:var(--drk-m);line-height:1.7;margin-bottom:12px;font-style:italic}
+.rv-author{display:flex;align-items:center;gap:9px}
+.rv-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:700;font-size:10px;flex-shrink:0}
+.rv-name{font-family:'Syne',sans-serif;font-weight:700;font-size:11px;color:var(--drk)}
+.rv-role{font-size:9px;color:var(--drk-s)}
+.rv-dish{font-family:'JetBrains Mono',monospace;font-size:8px;color:var(--red);margin-top:1px}
+.mama-cta{background:var(--yel);padding:72px 5%;position:relative;overflow:hidden}
+.mama-cta::before{content:'🍳';position:absolute;right:4%;top:50%;transform:translateY(-50%);font-size:160px;opacity:0.07;pointer-events:none}
+.mci-inner{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1fr auto;align-items:center;gap:32px;position:relative;z-index:1}
+.mci-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(26px,3vw,40px);color:var(--drk);line-height:1.05;letter-spacing:-1.5px;margin-bottom:8px}
+.mci-sub{font-size:13px;color:var(--drk-m);line-height:1.65;max-width:480px}
+.mci-btn{background:var(--drk);color:var(--yel);padding:14px 28px;border-radius:9px;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;text-decoration:none;white-space:nowrap;flex-shrink:0}
+footer{background:var(--drk);padding:52px 5% 28px}
+.footer-inner{max-width:1060px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;padding-bottom:36px;border-bottom:0.5px solid rgba(255,255,255,0.07);margin-bottom:24px}
+.f-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:#fff;margin-bottom:8px}
+.f-logo span{color:var(--yel)}
+.f-tag{font-size:12px;color:rgba(255,255,255,0.3);line-height:1.6;max-width:240px;margin-bottom:16px}
+.f-social{display:flex;gap:6px}
+.f-sb{width:28px;height:28px;border-radius:6px;background:rgba(255,255,255,0.05);border:0.5px solid rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;font-size:12px;text-decoration:none}
+.f-col-title{font-family:'Syne',sans-serif;font-weight:700;font-size:11px;color:#fff;margin-bottom:12px}
+.f-links{display:flex;flex-direction:column;gap:7px}
+.f-links a{font-size:11px;color:rgba(255,255,255,0.3);text-decoration:none}
+.f-links a:hover{color:rgba(255,255,255,0.6)}
+.footer-bottom{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.f-copy{font-family:'JetBrains Mono',monospace;font-size:10px;color:rgba(255,255,255,0.18)}
+.f-kirimon{font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(255,255,255,0.12);margin-top:4px}
+.f-mpesa{display:flex;align-items:center;gap:5px;font-size:10px;color:rgba(255,255,255,0.18);font-family:'JetBrains Mono',monospace}
+.mpesa-badge{background:rgba(34,197,94,0.1);border:0.5px solid rgba(34,197,94,0.2);color:rgba(34,197,94,0.6);font-size:9px;padding:1px 6px;border-radius:3px}
+@media(max-width:860px){
+  .hero-inner{grid-template-columns:1fr}
+  .hero-right{display:none}
+  .steps{grid-template-columns:1fr 1fr}
+  .mamas-grid{grid-template-columns:1fr 1fr}
+  .trust-grid{grid-template-columns:1fr}
+  .pricing-grid{grid-template-columns:1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .stats-inner{grid-template-columns:1fr 1fr}
+  .stat-item{border:none;padding:12px 0}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .mci-inner{grid-template-columns:1fr}
+  nav .nav-links{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">ka<span>Lunch</span></a>
+  <div class="nav-links">
+    <a href="#how">How it works</a>
+    <a href="#mamas">Mamas</a>
+    <a href="#trust">Trust</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#for-mamas">Cook with us</a>
+  </div>
+  <a href="#waitlist" class="nav-cta">Get early access →</a>
+</nav>
+
+<div class="wl-band" id="waitlist" style="margin-top:60px">
+  <div class="wl-inner">
+    <div class="wl-text"><strong>kaLunch is launching in Westlands.</strong> 47 people already waiting. Drop your details.</div>
+    <div class="wl-form">
+      <input class="wl-input" id="wl-inp" placeholder="M-Pesa number or email" type="text"/>
+      <button class="wl-btn" id="wl-btn">Notify me</button>
+    </div>
+  </div>
+</div>
+
+<section class="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">Nairobi · Westlands · Now</div>
+      <h1>Your <span>Mama.</span><br>Your <em>Zone.</em><br>Your Lunch.</h1>
+      <p class="hero-sub">Real home-cooked meals from certified Mama Kitchens in your neighbourhood. <strong>Hot. On time. Paid with M-Pesa.</strong> Not another cold delivery app.</p>
+      <div class="hero-actions">
+        <a href="#waitlist" class="btn-p">Order lunch today →</a>
+        <a href="#how" class="btn-s">See how it works</a>
+      </div>
+      <div class="hero-proof">
+        <div class="pr-avs">
+          <div class="pr-av">👩🏾</div><div class="pr-av">👨🏿</div><div class="pr-av">👩🏽</div><div class="pr-av">👨🏾</div>
+        </div>
+        <div class="pr-text"><strong>142 professionals</strong> follow their Mama in Westlands</div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="float-card fc-l">
+        <div class="fc-lbl">Today · Westlands</div>
+        <div class="fc-val"><span>3</span> Mamas cooking</div>
+        <div class="fc-sub">Pre-order closes 10pm</div>
+      </div>
+      <div class="phone">
+        <div class="ph-status"><span class="ph-time">12:34</span><div class="ph-dots"><div class="ph-dot"></div><div class="ph-dot"></div><div class="ph-dot"></div></div></div>
+        <div class="ph-hero">🍛<div class="ph-grad"></div><div class="ph-badges"><div class="ph-sig">Signature ✦</div><div class="ph-ver"><div class="ph-vdot"></div>Verified</div></div><div class="ph-name">Mama Aisha</div></div>
+        <div class="ph-body">
+          <button class="ph-follow">Follow Mama Aisha</button>
+          <div class="ph-story">Feeding Westlands since 2019. Her chapati is made fresh every morning. <em>Never yesterday's.</em></div>
+          <div class="ph-dish"><div><div class="phd-name">Chapati & Beans</div><div class="phd-slots">4 left 🔥</div></div><div class="phd-price">KES 280</div></div>
+          <div class="ph-dish"><div><div class="phd-name">Pilau & Kachumbari</div></div><div class="phd-price">KES 320</div></div>
+        </div>
+      </div>
+      <div class="float-card fc-r">
+        <div class="fc-lbl">Pesa imeingia ✓</div>
+        <div class="fc-val">KES <span>247</span></div>
+        <div class="fc-sub">Mama Aisha · 1:04pm</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="how">
+  <div class="sec-inner">
+    <div class="eyebrow">How it works</div>
+    <h2>Order in seconds.<br><span>Eat like you're home.</span></h2>
+    <p class="sec-sub">Not a restaurant. Not a supermarket. A relationship with a real cook in your neighbourhood — built on trust, habit, and M-Pesa.</p>
+    <div class="steps">
+      <div><div class="step-num">01</div><div class="step-icon si-r">📍</div><div class="step-title">Drop your pin</div><p class="step-text">kaLunch shows you the 3 certified Mama Kitchens cooking nearest to you today. No searching. No scrolling. Just your Mamas.</p></div>
+      <div><div class="step-num">02</div><div class="step-icon si-y">❤️</div><div class="step-title">Follow your Mama</div><p class="step-text">Read her story. Check her hygiene certificate. Follow her. Every evening at 8pm she posts tomorrow's menu. Pre-order before her slots fill up.</p></div>
+      <div><div class="step-num">03</div><div class="step-icon si-d">📱</div><div class="step-title">M-Pesa at 7:30am</div><p class="step-text">Sleep easy. An M-Pesa STK push comes to your phone at 7:30am. Enter your PIN. Done. Mama starts cooking. You go to work.</p></div>
+      <div><div class="step-num">04</div><div class="step-icon si-g">🍽️</div><div class="step-title">Lunch at your desk</div><p class="step-text">A verified rider picks up your order and delivers to your office. Hot. On time. Every time. 1:00pm, reliably.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark-sec" id="mamas">
+  <div class="sec-inner">
+    <div class="eyebrow y">The Mamas</div>
+    <h2 class="w">Not a restaurant.<br><span>A relationship.</span></h2>
+    <p class="sec-sub w">Every Mama is county-certified, hygiene-verified, and locally trusted. They're not vendors. They're creators with an audience. Follow yours.</p>
+    <div class="mamas-grid">
+      <div class="mama-card">
+        <div class="mc-hero r">🍛</div>
+        <div class="mc-body">
+          <div class="mc-name">Mama Aisha</div>
+          <div class="mc-zone">📍 Westlands · 847m</div>
+          <div class="mc-story">"Learned to cook pilau from her grandmother in Lamu. Feeding Westlands since 2019. Her chapati is made fresh every morning."</div>
+          <div class="mc-foot"><span class="mc-dish">Chapati & Beans</span><span class="mc-dish">Pilau</span><span class="mc-rating"><span class="mc-star">★</span>4.9 · 312 orders</span></div>
+        </div>
+      </div>
+      <div class="mama-card">
+        <div class="mc-hero b">🥘</div>
+        <div class="mc-body">
+          <div class="mc-name">Mama Anyango</div>
+          <div class="mc-zone">📍 Westlands · 1.1km</div>
+          <div class="mc-story">"Grew up in Kisumu watching her mum work magic meals with tilapia. Her wet-fry tilapia is the real thing."</div>
+          <div class="mc-foot"><span class="mc-dish">Mukimo</span><span class="mc-dish">Beef Stew</span><span class="mc-rating"><span class="mc-star">★</span>4.7 · 248 orders</span></div>
+        </div>
+      </div>
+      <div class="mama-card">
+        <div class="mc-hero e">🫕</div>
+        <div class="mc-body">
+          <div class="mc-name">Mama Njeri</div>
+          <div class="mc-zone">📍 Westlands · 1.4km</div>
+          <div class="mc-story">"Former caterer who decided the offices next door deserved better. Her githeri has a secret spice mix she won't share with anyone."</div>
+          <div class="mc-foot"><span class="mc-dish">Githeri</span><span class="mc-dish">Ugali & Chicken</span><span class="mc-rating"><span class="mc-star">★</span>4.8 · 187 orders</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="trust">
+  <div class="sec-inner">
+    <div class="trust-grid">
+      <div>
+        <div class="eyebrow">Why trust us</div>
+        <h2>We show you<br><span>everything.</span></h2>
+        <p class="sec-sub">A green tick means nothing. We show you the permit number, the inspection date, every checklist item. Radical transparency is how kaLunch earns trust.</p>
+        <div class="trust-cards">
+          <div class="trust-card"><div class="ti ti-r">📋</div><div><div class="trust-title">County permit — visible, with expiry date</div><div class="trust-text">Every Mama holds a valid Nairobi City County food vendor permit. You see the number and expiry. Not just a badge.</div></div></div>
+          <div class="trust-card"><div class="ti ti-g">✅</div><div><div class="trust-title">6-point hygiene checklist — inspected in person</div><div class="trust-text">Water source, storage, waste disposal, food handling cert — all verified by a kaLunch inspector. Photo included.</div></div></div>
+          <div class="trust-card"><div class="ti ti-y">⚠️</div><div><div class="trust-title">Allergens — mandatory on every dish</div><div class="trust-text">Mama cannot publish a dish without tagging allergens. Nuts, dairy, gluten, fish, pork — visible before you order.</div></div></div>
+          <div class="trust-card"><div class="ti ti-d">🛡️</div><div><div class="trust-title">Military-grade backup system</div><div class="trust-text">If Mama can't cook, a backup Mama is auto-assigned within 2 minutes. Your lunch never disappears. KES 30 credit automatic.</div></div></div>
+        </div>
+      </div>
+      <div>
+        <div class="hyg-mock">
+          <div class="hm-head"><div class="hm-chk">✓</div><div class="hm-ttl">Kitchen verified</div><div class="hm-dt">14 Mar 2026</div></div>
+          <div style="padding:14px 16px;border-bottom:0.5px solid var(--crm-d)">
+            <div style="font-family:'Syne',sans-serif;font-weight:800;font-size:17px;color:var(--drk);margin-bottom:3px">Mama Aisha's Kitchen</div>
+            <div style="font-size:11px;color:var(--drk-s)">Westlands · Inspected by kaLunch · In person</div>
+          </div>
+          <div class="hm-grid">
+            <div class="hm-item">County permit active</div><div class="hm-item">Food handling cert</div>
+            <div class="hm-item">Clean water source</div><div class="hm-item">Storage inspected</div>
+            <div class="hm-item">Waste disposal OK</div><div class="hm-item">No cross-contamination</div>
+          </div>
+          <div class="hm-foot"><span class="hm-pill">Permit #NCC-2026-4471</span><span class="hm-pill">Expires Dec 2026</span></div>
+          <div class="alg-row">
+            <span class="alg alg-n">gluten</span><span class="alg alg-n">nuts</span>
+            <span class="alg alg-ok">dairy-free</span><span class="alg alg-ok">no pork</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-band">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="stat-val">KES <span>280</span></div><div class="stat-lbl">Average meal price</div></div>
+    <div class="stat-item"><div class="stat-val"><span>98%</span></div><div class="stat-lbl">On-time delivery rate</div></div>
+    <div class="stat-item"><div class="stat-val"><span>3</span> zones</div><div class="stat-lbl">Westlands · Upper Hill · CBD soon</div></div>
+    <div class="stat-item"><div class="stat-val"><span>142</span></div><div class="stat-lbl">Weekly lunch plan subscribers</div></div>
+  </div>
+</div>
+
+<section class="dark-sec" id="pricing">
+  <div class="sec-inner">
+    <div class="eyebrow y">How to order</div>
+    <h2 class="w" style="text-align:center;margin-bottom:10px">One lunch.<br><span>One tap.</span></h2>
+    <p class="sec-sub w" style="text-align:center;margin:0 auto 36px">No subscription required to start. But the more you commit, the more you save.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="pc-lbl">One-time</div><div class="pc-title">Single order</div>
+        <div class="pc-amount">KES 280</div><div class="pc-sub">+ KES 60 delivery · Per meal</div>
+        <div class="pc-features">
+          <div class="pc-f">Browse today's Mamas in your zone</div>
+          <div class="pc-f">M-Pesa payment at 7:30am</div>
+          <div class="pc-f">Delivery to your desk</div>
+          <div class="pc-f">Rate and review post-delivery</div>
+        </div>
+        <button class="pc-btn">Order now</button>
+      </div>
+      <div class="price-card feat">
+        <div class="pc-lbl">Most popular</div><div class="pc-title">Weekly lunch plan</div>
+        <div class="pc-amount">KES 1,200</div><div class="pc-sub">Per week · 5 days · Auto-pay M-Pesa</div>
+        <div class="pc-features">
+          <div class="pc-f">Lock in your Mama every week</div>
+          <div class="pc-f">Priority slots — never miss out</div>
+          <div class="pc-f">Auto-pay — nothing to think about</div>
+          <div class="pc-f">Priority in backup queue always</div>
+          <div class="pc-f">Pause or cancel anytime, instantly</div>
+        </div>
+        <button class="pc-btn">Start weekly plan</button>
+      </div>
+      <div class="price-card">
+        <div class="pc-lbl">For teams</div><div class="pc-title">Office cluster</div>
+        <div class="pc-amount">KES 250</div><div class="pc-sub">Per meal · 5+ colleagues ordering</div>
+        <div class="pc-features">
+          <div class="pc-f">Shared delivery — one trip, everyone eats</div>
+          <div class="pc-f">Group discount at 5+ orders</div>
+          <div class="pc-f">Referral: 5 colleagues = free meal</div>
+          <div class="pc-f">Office leaderboard</div>
+        </div>
+        <button class="pc-btn">Bring your team</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-inner">
+    <div class="eyebrow">What people say</div>
+    <h2>Real Nairobians.<br><span>Real lunches.</span></h2>
+    <p class="sec-sub" style="margin-bottom:36px">Not stock photos. Not made-up reviews. These are the people who finally stopped complaining about the canteen.</p>
+    <div class="reviews-grid">
+      <div class="rev-card">
+        <div class="rv-stars">★★★★★</div>
+        <div class="rv-text">"Honestly the chapati hit different today. I've been ordering every Tuesday for 3 weeks. My whole team is obsessed. We recruited 12 people from our floor."</div>
+        <div class="rv-author"><div class="rv-av" style="background:var(--red-l);color:var(--red-d)">WK</div><div><div class="rv-name">Wanjiku K.</div><div class="rv-role">Account Manager · Westlands</div><div class="rv-dish">Chapati & Beans · Mama Aisha</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="rv-stars">★★★★★</div>
+        <div class="rv-text">"Best pilau outside Mombasa. I mean that. Arrived hot. That never happens with Glovo. Mama Aisha is the real deal and I will never order from anywhere else."</div>
+        <div class="rv-author"><div class="rv-av" style="background:var(--crm-d);color:var(--drk)">BM</div><div><div class="rv-name">Brian M.</div><div class="rv-role">Software Engineer · Upper Hill</div><div class="rv-dish">Pilau & Kachumbari · Mama Aisha</div></div></div>
+      </div>
+      <div class="rev-card">
+        <div class="rv-stars">★★★★★</div>
+        <div class="rv-text">"I follow Mama Anyango like I follow my favourite newsletter. 8pm her menu drops, I pre-order. It's my daily ritual. I didn't know I needed this until I had it."</div>
+        <div class="rv-author"><div class="rv-av" style="background:var(--yel-l);color:var(--yel-d)">AO</div><div><div class="rv-name">Amina O.</div><div class="rv-role">UX Designer · Westlands</div><div class="rv-dish">Mukimo · Mama Anyango</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="mama-cta" id="for-mamas">
+  <div class="mci-inner">
+    <div>
+      <div style="font-family:'JetBrains Mono',monospace;font-size:9px;color:rgba(17,14,10,0.4);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px">For Mama Kitchens</div>
+      <div class="mci-title">You cook.<br>We sort the rest.</div>
+      <div class="mci-sub">If you run a kitchen in Nairobi and people keep telling you to sell your food — we'll help you do it properly. County permit support, guaranteed orders, instant M-Pesa payouts. Your kitchen. Your brand. Your zone.</div>
+    </div>
+    <a href="/cdn-cgi/l/email-protection#a9c1ccc5c5c6e9c2c8c5dcc7cac187cac687c2cc" class="mci-btn">Apply as a Mama →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="f-logo">ka<span>Lunch</span></div>
+        <div class="f-tag">Real home-cooked meals from certified Mama Kitchens in your Nairobi neighbourhood. Hot, on time, M-Pesa native.</div>
+        <div class="f-social">
+          <a class="f-sb" href="#">𝕏</a>
+          <a class="f-sb" href="#">in</a>
+          <a class="f-sb" href="#">📷</a>
+          <a class="f-sb" href="#">💬</a>
+        </div>
+      </div>
+      <div>
+        <div class="f-col-title">Product</div>
+        <div class="f-links">
+          <a href="#">How it works</a>
+          <a href="#">The Mamas</a>
+          <a href="#">Weekly lunch plan</a>
+          <a href="#">For teams</a>
+          <a href="#">Get the app</a>
+        </div>
+      </div>
+      <div>
+        <div class="f-col-title">Cook with us</div>
+        <div class="f-links">
+          <a href="#">Apply as a Mama</a>
+          <a href="#">Kitchen requirements</a>
+          <a href="#">County permit help</a>
+          <a href="#">Rider signup</a>
+          <a href="#">Partner support</a>
+        </div>
+      </div>
+      <div>
+        <div class="f-col-title">Company</div>
+        <div class="f-links">
+          <a href="#">About kaLunch</a>
+          <a href="#">Our mission</a>
+          <a href="#">Careers</a>
+          <a href="#">Press</a>
+          <a href="/cdn-cgi/l/email-protection#d2bab7bebebd92b9b3bea7bcb1bafcb1bdfcb9b7"><span class="__cf_email__" data-cfemail="d4bcb1b8b8bb94bfb5b8a1bab7bcfab7bbfabfb1">[email&#160;protected]</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="f-copy">© 2026 Ka-lunch Drop Limited · kaLunch · Nairobi, Kenya</div>
+      <div class="f-mpesa"><span class="mpesa-badge">M-Pesa native</span> Powered by Safaricom Daraja API</div>
+    </div>
+    <div style="border-top:0.5px solid rgba(255,255,255,0.05);margin-top:20px;padding-top:18px;text-align:center">
+      <span style="font-family:'Space Mono',monospace;font-size:9px;letter-spacing:4px;color:rgba(245,245,250,0.18);text-transform:uppercase">A Kirimon Market Ventures Company</span>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('hre
